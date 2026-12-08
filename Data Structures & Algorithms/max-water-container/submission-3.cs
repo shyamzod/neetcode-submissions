@@ -1,0 +1,20 @@
+public class Solution {
+    public int MaxArea(int[] heights) {
+        int max = 0;
+        int left = 0;
+        int right = heights.Length - 1;
+
+        while(left < right)
+        {
+            int min = Math.Min(heights[left],heights[right]);
+            int area = min * (right - left);
+            max = Math.Max(area,max);
+
+            if(heights[left] < heights[right])
+                left++;
+            else
+                right--;
+        }
+        return max;
+    }
+}
